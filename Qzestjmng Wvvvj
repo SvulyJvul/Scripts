@@ -2,7 +2,7 @@
 -- This single file is what testers loadstring(game:HttpGet(...))(). It fetches the large protected payload itself
 -- (from a second file next to this one in the same repository) the first time, caches it locally if the executor
 -- supports that, and runs it. No manual setup is required.
-local PAYLOAD_URL = "https://raw.githubusercontent.com/9s2dyhcgwm-svg/Scripts/refs/heads/main/Minecraft%20Steve%20Payload"
+local PAYLOAD_URL = "https://raw.githubusercontent.com/SvulyJvul/Scripts/refs/heads/main/Qzestjmng%20Wvvvj%20Isacwpw"
 local CACHE_PATH = "SteveDev/Minecraft Steve.obfuscated.luau"
 local expectedSize=22135530
 local expectedHash="46d3f7af9e12bfe937e856910e3830449fc5f4a1082fa821794b045097b825b9"
