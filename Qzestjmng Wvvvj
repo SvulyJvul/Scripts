@@ -2,7 +2,7 @@
 -- This single file is what testers loadstring(game:HttpGet(...))(). It fetches the large protected payload itself
 -- (from a second file next to this one in the same repository) the first time, caches it locally if the executor
 -- supports that, and runs it. No manual setup is required.
-local PAYLOAD_URL = "https://raw.githubusercontent.com/9s2dyhcgwm-svg/Scripts/refs/heads/main/Qzestjmng%20Wvvvj%20Isacwpw"
+local PAYLOAD_URL = "https://raw.githubusercontent.com/SvulyJvul/Scripts/refs/heads/main/Qzestjmng%20Wvvvj%20Isacwpw"
 local CACHE_PATH = "SteveDev/Qzestjmng Wvvvj Isacwpw"
 local expectedSize=26098279
 local expectedHash="d03da1b2861f78d5334a1a9b971b812baf39cdcf123a6f805471c405d199412e"
