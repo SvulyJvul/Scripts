@@ -11,15 +11,15 @@ task.spawn(function()
 	while not Players.LocalPlayer do task.wait(0.1) end
 	local lp = Players.LocalPlayer
 
-	local gui, label, line, was, lastAt, tall
+	local gui, label, line, was, lastAt, tall, private
 	local function height()
 		local cam = workspace.CurrentCamera
 		return cam and cam.ViewportSize.Y or 1080
 	end
 	local count = 0
 	local function look()
-		return { gui.Parent, gui.Enabled, gui.DisplayOrder, #gui:GetChildren(), label.Parent, label.Text, label.Visible, label.TextTransparency, label.TextSize, label.TextScaled,
-			label.TextColor3, label.Position, label.Size, label.AnchorPoint, label.Rotation, label.ZIndex, label.MaxVisibleGraphemes, label.ClipsDescendants, #label:GetChildren(),
+		return { gui.Parent, gui.Enabled, gui.DisplayOrder, label.Parent, label.Text, label.Visible, label.TextTransparency, label.TextSize, label.TextScaled,
+			label.TextColor3, label.Position, label.Size, label.AnchorPoint, label.Rotation, label.ZIndex, label.MaxVisibleGraphemes, label.ClipsDescendants,
 			line.Parent, line.Transparency, line.Color, line.Thickness }
 	end
 	local function put()
@@ -38,22 +38,28 @@ task.spawn(function()
 		line.Thickness, line.Transparency, line.Parent = math.max(1, size / 14), 0.35, label
 		label.Parent = gui
 		local ok, hui = pcall(function() return gethui() end)
+		private = ok and typeof(hui) == "Instance" and hui ~= lp:FindFirstChildOfClass("PlayerGui") and not hui:IsDescendantOf(lp)
 		gui.Parent = ok and typeof(hui) == "Instance" and hui or lp:WaitForChild("PlayerGui")
 		was = look()
 	end
 	local function same()
 		local now = look()
-		for n = 1, 23 do if now[n] ~= was[n] then return false end end
+		for n = 1, 21 do if now[n] ~= was[n] then return false, n end end
 		return true
 	end
 
 	put()
 	game:GetService("RunService").Heartbeat:Connect(function()
-		if same() then
+		local fine, what = same()
+		if fine then
 			if height() ~= tall then put() end
 			return
 		end
 		put()
+		-- games clear or hide every gui in PlayerGui (menus, cutscenes, respawns): the credits come back, and nobody gets blamed.
+		-- Only a changed text or look, or a gui taken out of the executor's own folder, is somebody removing them.
+		if what <= 4 and not private then return end
+		if lastAt and os.clock() - lastAt > 120 then count = 0 end
 		if lastAt and os.clock() - lastAt < 2 then return end
 		lastAt = os.clock()
 		count += 1
